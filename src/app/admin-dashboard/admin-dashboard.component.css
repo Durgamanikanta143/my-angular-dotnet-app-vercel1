@@ -1,0 +1,143 @@
+.admin-container {
+  display: flex;
+  min-height: calc(100vh - 64px);
+  width: 100%;
+  background: #f4f6fb;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: #0f172a;
+  color: #fff;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  background: #2563eb;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  color: #cbd5f5;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+nav a.active {
+  background: #2563eb;
+  color: white;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* MAIN AREA */
+.main-area {
+  flex: 1;
+  padding: 2rem;
+  background: #f4f6fb;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+/* KPI CARDS */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  padding: 1.2rem;
+  border-radius: 14px;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.blue { background: linear-gradient(135deg, #2563eb, #1e40af); }
+.green { background: linear-gradient(135deg, #22c55e, #15803d); }
+.orange { background: linear-gradient(135deg, #fb923c, #ea580c); }
+.red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+
+/* LOWER GRID */
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.panel h4 {
+  margin-bottom: 0.8rem;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.6rem;
+  font-size: 0.85rem;
+}
+
+th {
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+/* PROGRESS */
+.progress {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  margin-top: 0.6rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #22c55e;
+  border-radius: 10px;
+}
+
+/* PLACEHOLDER */
+.placeholder {
+  background: white;
+  padding: 3rem;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}

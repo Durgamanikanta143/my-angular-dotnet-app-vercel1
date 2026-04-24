@@ -1,0 +1,371 @@
+.student-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #1d4ed8 0, #020617 45%, #020617 100%);
+  padding: 1.8rem 1.5rem;
+  color: #0f172a;
+}
+
+/* Hero */
+
+.student-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto 1.6rem;
+  color: #e5e7eb;
+}
+
+.student-hero .welcome {
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.student-hero .welcome span {
+  font-weight: 600;
+}
+
+.student-hero h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.student-hero .sub {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+.hero-pill {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 1.2rem;
+  padding: 0.8rem 1rem;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.5);
+  font-size: 0.8rem;
+}
+
+.hero-pill-item {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.75rem;
+}
+
+.hero-pill-item .label {
+  color: #9ca3af;
+}
+
+.hero-pill-item .value {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.hero-pill-item .value.small {
+  font-size: 0.8rem;
+}
+
+/* Section selector cards */
+
+.student-section-grid {
+  max-width: 1100px;
+  margin: 0 auto 1.4rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.section-card {
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  color: #e5e7eb;
+}
+
+.section-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.75);
+}
+
+.section-card.active {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color: #bbf7d0;
+  box-shadow: 0 18px 40px rgba(22, 163, 74, 0.6);
+}
+
+.section-icon i {
+  font-size: 1.4rem;
+}
+
+.section-body .label {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.section-body .desc {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.section-card.active .desc {
+  color: #dcfce7;
+}
+
+.section-arrow i {
+  font-size: 1rem;
+}
+
+/* Main area */
+
+.student-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  margin-top: 0.5rem;
+}
+
+/* Panels */
+
+.panel {
+  background: #f9fafb;
+  border-radius: 1.2rem;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+  margin-bottom: 1rem;
+}
+
+.panel-header {
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.panel-body {
+  padding: 0.9rem 1.1rem 1.1rem;
+}
+
+/* Overview summary */
+
+.summary-row {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.summary-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.summary-value {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Announcements */
+
+.panel-body-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.announcement-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.announcement-item .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #22c55e;
+  margin-top: 0.35rem;
+}
+
+.announcement-item .title {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.announcement-item .meta {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Courses */
+
+.course-card {
+  border-radius: 1rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 0.7rem 0.9rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  border-color: #bfdbfe;
+}
+
+.course-card .code {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1d4ed8;
+}
+
+.course-card .title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.course-card .meta {
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #6b7280;
+}
+
+.status {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.75rem;
+}
+
+.status-done {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Attendance */
+
+.attendance-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.attendance-inner {
+  width: 95px;
+  height: 95px;
+  border-radius: 999px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #16a34a;
+}
+
+.attendance-text {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Fees */
+
+.fees-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.fees-box {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.8rem 0.9rem;
+  border-radius: 1rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+.fees-box.soft {
+  background: #eff6ff;
+  border-color: #dbeafe;
+}
+
+.fees-box .label {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.fees-box .value {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.fees-box .value.small {
+  font-size: 0.9rem;
+}
+
+.fees-box .hint {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Placeholder */
+
+.placeholder {
+  text-align: center;
+  padding: 1.5rem 1.5rem 1.7rem;
+}
+
+.icon-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 999px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+  font-size: 2rem;
+  color: #2563eb;
+}
+
+/* Animation */
+
+.fade-in {
+  animation: fadeInUp 0.22s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .student-shell {
+    padding: 1.2rem 1rem;
+  }
+
+  .student-hero {
+    flex-direction: column;
+  }
+
+  .hero-pill {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+}

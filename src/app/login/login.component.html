@@ -1,0 +1,133 @@
+<div class="auth-shell">
+
+  <!-- LEFT SIDE – branding / hero -->
+  <section class="auth-left">
+    <div class="left-inner">
+      <div class="left-badge">
+        <i class="bi bi-mortarboard-fill"></i>
+        <span>College Student Portal</span>
+      </div>
+
+      <h1>Welcome back 👋</h1>
+      <p class="left-sub">
+        Access your courses, track attendance, view fees and stay updated – all
+        in one modern dashboard.
+      </p>
+
+      <ul class="left-points">
+        <li><i class="bi bi-check-circle-fill"></i> Secure login for students & admin</li>
+        <li><i class="bi bi-check-circle-fill"></i> Clean, distraction-free interface</li>
+        <li><i class="bi bi-check-circle-fill"></i> Designed for desktop & mobile</li>
+      </ul>
+
+      <div class="left-stats">
+        <div class="stat">
+          <span class="label">Students</span>
+          <span class="value">1200+</span>
+        </div>
+        <div class="stat">
+          <span class="label">Programs</span>
+          <span class="value">18</span>
+        </div>
+        <div class="stat">
+          <span class="label">Daily logins</span>
+          <span class="value">Active</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT SIDE – actual login card -->
+  <section class="auth-right">
+    <div class="auth-card">
+
+      <div class="card-logo">
+        <div class="logo-circle">SP</div>
+        <div class="logo-text">
+          <span class="app-name">Student Portal</span>
+          <span class="app-sub">Sign in to continue</span>
+        </div>
+      </div>
+
+      <div class="role-chips">
+        <span class="chip chip-active">
+          <i class="bi bi-person-circle me-1"></i> Student
+        </span>
+        <span class="chip">
+          <i class="bi bi-shield-lock me-1"></i> Admin
+        </span>
+      </div>
+
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm" novalidate>
+
+        <!-- Username -->
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <i class="bi bi-person-fill input-icon"></i>
+            <input
+              id="username"
+              name="username"
+              [(ngModel)]="username"
+              required
+              class="input input-with-icon"
+              placeholder="Enter your username"
+            />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <i class="bi bi-lock-fill input-icon"></i>
+            <input
+              id="password"
+              name="password"
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              required
+              class="input input-with-icon"
+              placeholder="Enter your password"
+            />
+            <i
+              class="bi toggle-eye"
+              [ngClass]="showPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"
+              (click)="showPassword = !showPassword"
+            ></i>
+          </div>
+        </div>
+
+        <!-- Options -->
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" />
+            <span>Remember me</span>
+          </label>
+          <a href="javascript:void(0)" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <!-- Error -->
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Button -->
+        <button
+          type="submit"
+          [disabled]="loginForm.invalid"
+          class="btn-login"
+        >
+          <i class="bi bi-box-arrow-in-right me-1"></i>
+          Login
+        </button>
+
+        <p class="hint">
+          Use your registered portal credentials.  
+          For help, contact the college administrator.
+        </p>
+      </form>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,230 @@
+<div class="student-shell">
+
+  <!-- HEADER / HERO -->
+  <header class="student-hero">
+    <div>
+      <p class="welcome">
+        Hello, <span>{{ authService.getUsername() || 'Student' }}</span>
+      </p>
+      <h1>Your learning at a glance</h1>
+      <p class="sub">
+        Follow your courses, fees and exams from one clean dashboard.
+      </p>
+    </div>
+    <div class="hero-pill">
+      <div class="hero-pill-item">
+        <div class="label">Attendance</div>
+        <div class="value">{{ attendancePercent }}%</div>
+      </div>
+      <div class="hero-pill-item">
+        <div class="label">Pending Fees</div>
+        <div class="value">₹ {{ pendingFees | number }}</div>
+      </div>
+      <div class="hero-pill-item">
+        <div class="label">Next Exam</div>
+        <div class="value small">{{ nextExamDate }}</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION CARDS -->
+  <section class="student-section-grid">
+    <div
+      *ngFor="let s of sections"
+      class="section-card"
+      [class.active]="isActive(s.id)"
+      (click)="setSection(s.id)"
+    >
+      <div class="section-icon">
+        <i class="bi" [ngClass]="s.icon"></i>
+      </div>
+      <div class="section-body">
+        <div class="label">{{ s.label }}</div>
+        <div class="desc">{{ s.description }}</div>
+      </div>
+      <div class="section-arrow">
+        <i class="bi bi-chevron-right"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVE CONTENT -->
+  <main class="student-main">
+
+    <!-- OVERVIEW -->
+    <section *ngIf="isActive('overview')" class="fade-in">
+      <div class="row g-3">
+        <div class="col-12 col-lg-6">
+          <div class="panel">
+            <div class="panel-header">
+              <h5 class="mb-0">Quick Summary</h5>
+            </div>
+            <div class="panel-body">
+              <div class="summary-row">
+                <div>
+                  <div class="summary-label">Total Courses</div>
+                  <div class="summary-value">{{ totalCourses }}</div>
+                </div>
+                <div>
+                  <div class="summary-label">Attendance</div>
+                  <div class="summary-value">{{ attendancePercent }}%</div>
+                </div>
+                <div>
+                  <div class="summary-label">Pending Fees</div>
+                  <div class="summary-value">₹ {{ pendingFees | number }}</div>
+                </div>
+              </div>
+              <p class="mt-3 small text-muted">
+                Keep your attendance above 75% and clear fees on time to avoid issues
+                with exam forms and results.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="panel">
+            <div class="panel-header">
+              <h5 class="mb-0">Announcements</h5>
+            </div>
+            <div class="panel-body panel-body-list">
+              <ul class="list-unstyled mb-0">
+                <li *ngFor="let a of announcements" class="announcement-item">
+                  <div class="dot"></div>
+                  <div class="text">
+                    <div class="title">{{ a.title }}</div>
+                    <div class="meta">{{ a.date }}</div>
+                  </div>
+                </li>
+                <li *ngIf="announcements.length === 0" class="text-muted small">
+                  No announcements at the moment.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section *ngIf="isActive('courses')" class="fade-in">
+      <div class="panel">
+        <div class="panel-header d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="mb-0">My Courses</h5>
+            <small class="text-muted">Courses you are currently enrolled in</small>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="row g-3">
+            <div class="col-12 col-md-6" *ngFor="let c of courses">
+              <div class="course-card">
+                <div class="code">{{ c.code }}</div>
+                <div class="title">{{ c.title }}</div>
+                <div class="meta">
+                  <span>
+                    <i class="bi bi-person-workspace me-1"></i>{{ c.faculty }}
+                  </span>
+                  <span
+                    class="status"
+                    [class.status-done]="c.status === 'Completed'"
+                  >
+                    {{ c.status }}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="courses.length === 0" class="col-12 text-muted small">
+              No courses found in demo.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section *ngIf="isActive('attendance')" class="fade-in">
+      <div class="panel">
+        <div class="panel-header">
+          <h5 class="mb-0">Attendance</h5>
+        </div>
+        <div class="panel-body">
+          <div class="attendance-wrap">
+            <div class="attendance-circle">
+              <div class="attendance-inner">
+                <span>{{ attendancePercent }}%</span>
+              </div>
+            </div>
+            <div class="attendance-text">
+              <p class="mb-1">
+                Your overall attendance is
+                <strong>{{ attendancePercent }}%</strong>.
+              </p>
+              <p class="small text-muted mb-2">
+                Try to maintain it above <strong>75%</strong> to stay eligible
+                for exams.
+              </p>
+              <ul class="small text-muted mb-0 ps-3">
+                <li>Attend all labs and important lectures.</li>
+                <li>Inform the faculty in case of planned leave.</li>
+                <li>Track your presence weekly.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEES -->
+    <section *ngIf="isActive('fees')" class="fade-in">
+      <div class="panel">
+        <div class="panel-header">
+          <h5 class="mb-0">Fees</h5>
+        </div>
+        <div class="panel-body">
+          <div class="fees-row">
+            <div class="fees-box">
+              <div class="label">Pending fees</div>
+              <div class="value">₹ {{ pendingFees | number }}</div>
+              <div class="hint">Pay before due date to avoid late charges.</div>
+            </div>
+            <div class="fees-box soft">
+              <div class="label">Payment status</div>
+              <div class="value small">Online payment link coming soon</div>
+              <div class="hint">For now, contact accounts office for details.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAMS -->
+    <section *ngIf="isActive('exams')" class="fade-in">
+      <div class="panel">
+        <div class="panel-header">
+          <h5 class="mb-0">Exams & Schedule</h5>
+        </div>
+        <div class="panel-body">
+          <div class="placeholder">
+            <div class="icon-circle">
+              <i class="bi bi-calendar-event"></i>
+            </div>
+            <h4 class="mb-1">Upcoming exams</h4>
+            <p class="text-muted mb-3">
+              Detailed exam schedule and admit card download will appear here.
+            </p>
+            <p class="small text-muted mb-4">
+              For now, follow the announcements shared by your department
+              and check notice boards regularly.
+            </p>
+            <button class="btn btn-outline-primary btn-sm" type="button">
+              <i class="bi bi-bell me-1"></i>
+              Remind me later (demo)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

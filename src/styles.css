@@ -1,0 +1,27 @@
+/* ============================= */
+/* GLOBAL THEME VARIABLES */
+/* ============================= */
+
+:root {
+  --bg-main: #f4f6fb;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-soft: #6b7280;
+  --primary: #2563eb;
+}
+
+body[data-theme='dark'] {
+  --bg-main: #020617;
+  --bg-card: #0f172a;
+  --text-main: #e5e7eb;
+  --text-soft: #9ca3af;
+  --primary: #38bdf8;
+
+  background: #020617;
+  color: #e5e7eb;
+}
+
+body[data-theme='light'] {
+  background: #f4f6fb;
+  color: #0f172a;
+}

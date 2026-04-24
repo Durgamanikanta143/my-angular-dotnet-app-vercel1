@@ -1,0 +1,113 @@
+<div class="admin-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">CP</div>
+      <div>
+        <h4>College Panel</h4>
+        <span>{{ authService.getUsername() || 'admin' }}</span>
+      </div>
+    </div>
+
+    <nav>
+      <a
+        *ngFor="let item of menuItems"
+        (click)="setActiveSection(item.id)"
+        [class.active]="activeSection === item.id"
+      >
+        <i class="bi" [ngClass]="item.icon"></i>
+        <span>{{ item.label }}</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div>
+        <h2>{{ activeMenuItem?.label || 'Overview' }}</h2>
+        <p>{{ activeMenuItem?.description }}</p>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section *ngIf="isOverview()" class="overview">
+
+      <!-- KPI CARDS -->
+      <div class="cards-grid">
+        <div class="card blue">
+          <p>Total Students</p>
+          <h3>{{ totalStudents }}</h3>
+        </div>
+
+        <div class="card green">
+          <p>Active Courses</p>
+          <h3>{{ activeCourses }}</h3>
+        </div>
+
+        <div class="card orange">
+          <p>Fees Collected</p>
+          <h3>₹ {{ feesCollectedThisMonth | number }}</h3>
+        </div>
+
+        <div class="card red">
+          <p>Pending Fees</p>
+          <h3>{{ pendingFeesCount }}</h3>
+        </div>
+      </div>
+
+      <!-- LOWER SECTION -->
+      <div class="content-grid">
+
+        <!-- RECENT STUDENTS -->
+        <div class="panel">
+          <h4>Recent Students</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Enrol</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of recentStudents">
+                <td>{{ s.enrolNo }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.course }}</td>
+                <td>{{ s.joinedOn }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- FEES SUMMARY -->
+        <div class="panel">
+          <h4>Fees Summary</h4>
+          <p>Target: ₹ {{ feesSummary.target | number }}</p>
+          <p>Collected: ₹ {{ feesSummary.collected | number }}</p>
+          <p>Pending Records: {{ feesSummary.overdueCount }}</p>
+
+          <div class="progress">
+            <div
+              class="progress-fill"
+              [style.width.%]="feesCollectionPercent"
+            ></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OTHER SECTIONS -->
+    <section *ngIf="!isOverview()" class="placeholder">
+      <h3>{{ activeMenuItem?.label }}</h3>
+      <p>This module is under development.</p>
+    </section>
+
+  </main>
+</div>

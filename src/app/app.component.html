@@ -1,0 +1,65 @@
+<div class="app-shell">
+
+  <!-- ===== Top App Bar ===== -->
+  <header *ngIf="authService.isLoggedIn()" class="topbar">
+
+    <!-- Left -->
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-logo">SP</span>
+        <div class="brand-text">
+          <span class="brand-title">Student Portal</span>
+          <span class="brand-role">{{ authService.getRole() }} Panel</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="topbar-right">
+
+      <!-- Theme Toggle -->
+      <button class="icon-btn" (click)="toggleTheme()" title="Toggle theme">
+        🌙
+      </button>
+
+      <!-- User -->
+      <div class="user-chip">
+        <div class="avatar">
+          {{ authService.getUsername()?.charAt(0) | uppercase }}
+        </div>
+        <span class="username">
+          {{ authService.getUsername() }}
+        </span>
+      </div>
+
+      <!-- Logout -->
+      <button class="logout-btn" (click)="onLogout()">
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+      </button>
+    </div>
+
+  </header>
+
+  <!-- ===== Main Application Area ===== -->
+  <main class="app-main">
+
+    <!-- Login -->
+    <app-login *ngIf="!authService.isLoggedIn()"></app-login>
+
+    <!-- Dashboards -->
+    <ng-container *ngIf="authService.isLoggedIn()">
+
+      <app-student-dashboard
+        *ngIf="authService.getRole() === 'Student'">
+      </app-student-dashboard>
+
+      <app-admin-dashboard
+        *ngIf="authService.getRole() === 'Admin'">
+      </app-admin-dashboard>
+
+    </ng-container>
+
+  </main>
+
+</div>
